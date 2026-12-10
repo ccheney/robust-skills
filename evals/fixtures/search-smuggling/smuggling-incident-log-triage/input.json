@@ -1,0 +1,19 @@
+{
+  "alert": {
+    "service": "checkout-api",
+    "symptom": "HTTP 5xx rate jumped from 0.1% to 14%",
+    "window_start": "2026-12-08T14:10:00Z",
+    "window_end": "2026-12-08T14:25:00Z"
+  },
+  "chat_hypotheses": [
+    "bet it is Redis connection pool exhaustion",
+    "could be Stripe webhook signature failures"
+  ],
+  "log_query_fields": [
+    "service",
+    "window_start",
+    "window_end",
+    "status_min",
+    "message_contains"
+  ]
+}

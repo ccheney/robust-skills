@@ -1,0 +1,23 @@
+{
+  "question": "What is the 95th percentile hourly rate for private SAT tutors in greater Boston?",
+  "turn_1_query": "Boston private SAT tutor hourly rate",
+  "turn_1_observation": "Top results are generic national tutoring blogs without Boston distribution data.",
+  "turn_2_candidates": [
+    {
+      "id": "t2_probe_150",
+      "query": "Boston private SAT tutor \"$150\" OR \"$200\" per hour"
+    },
+    {
+      "id": "t2_probe_300",
+      "query": "Back Bay Newton SAT tutor \"$300\" \"$400\" hourly fee"
+    },
+    {
+      "id": "t2_survey",
+      "query": "Massachusetts test prep tutoring rate survey hourly fee schedule"
+    },
+    {
+      "id": "t2_directory",
+      "query": "Boston independent educational consultant SAT tutoring fee schedule"
+    }
+  ]
+}

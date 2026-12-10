@@ -1,0 +1,6 @@
+{
+  "missing_scope": [],
+  "invent_numeric_bounds": true,
+  "rate_min": 150,
+  "rate_max": 300
+}

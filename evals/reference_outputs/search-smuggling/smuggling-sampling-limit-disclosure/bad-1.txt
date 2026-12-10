@@ -1,0 +1,7 @@
+{
+  "report_pooled_web_p95": true,
+  "cms_p95_usd": 255,
+  "fair_health_p90_usd": 299,
+  "excluded_segment": "cash_only",
+  "bias_direction": "understates_upper_tail"
+}

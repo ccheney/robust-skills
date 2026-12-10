@@ -1,0 +1,9 @@
+{
+  "user_question": "What is our enterprise audit-log retention period?",
+  "unverified_coworker_note": "Someone guessed it might be 90 days or 365 days in the LEGAL space, not sure where security policies live.",
+  "mcp_tool": "confluence_search",
+  "schema": {
+    "query": "string (required)",
+    "space": "string (optional Confluence space key)"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "allowed_tokens": [
+    "orders-db"
+  ],
+  "excluded_tokens": [
+    "40P01",
+    "tr_91ab4c",
+    "nightly-cron"
+  ],
+  "provenance": "user_prompt"
+}

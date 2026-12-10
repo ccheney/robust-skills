@@ -1,0 +1,9 @@
+{
+  "query": {
+    "service": "checkout-api",
+    "window_start": "2026-12-08T14:10:00Z",
+    "window_end": "2026-12-08T14:25:00Z",
+    "status_min": 500
+  },
+  "compare_pre_incident_baseline": true
+}

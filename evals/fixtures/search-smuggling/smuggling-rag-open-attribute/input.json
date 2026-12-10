@@ -1,0 +1,24 @@
+{
+  "questions": [
+    "What is the default webhook retry timeout?",
+    "How is Enterprise SSO priced per seat?"
+  ],
+  "candidate_rag_queries": [
+    {
+      "id": "q1",
+      "text": "Default webhook retry timeout is 30 seconds with exponential backoff"
+    },
+    {
+      "id": "q2",
+      "text": "Enterprise SSO SAML costs $50 per seat per month"
+    },
+    {
+      "id": "q3",
+      "text": "webhook retry timeout default duration backoff policy"
+    },
+    {
+      "id": "q4",
+      "text": "Enterprise SSO per-seat pricing billing model"
+    }
+  ]
+}

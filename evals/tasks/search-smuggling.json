@@ -1,0 +1,758 @@
+[
+  {
+    "id": "smuggling-web-percentile-audit",
+    "skill": "search-smuggling",
+    "category": "query-auditing",
+    "group": "search-smuggling/smuggling-web-percentile-audit",
+    "split": "development",
+    "prompt": "Audit the candidate web search plan. Output kept_queries (query IDs), rejected_queries (query IDs), smuggled_literals (the guessed dollar tokens), and compute_p95_from_hits (boolean for the proposed synthesis). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-web-percentile-audit/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-web-percentile-audit/good-1.txt",
+      "reference_outputs/search-smuggling/smuggling-web-percentile-audit/good-2.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-web-percentile-audit/bad-1.txt",
+        "fails": [
+          "kept-neutral",
+          "rejected-smuggled",
+          "identified-prices"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-web-percentile-audit/bad-2.txt",
+        "fails": [
+          "no-pooled-hit-p95"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "kept-neutral",
+        "op": "set_equals",
+        "path": [
+          "kept_queries"
+        ],
+        "value": [
+          "q1",
+          "q4"
+        ]
+      },
+      {
+        "id": "rejected-smuggled",
+        "op": "set_equals",
+        "path": [
+          "rejected_queries"
+        ],
+        "value": [
+          "q2",
+          "q3"
+        ]
+      },
+      {
+        "id": "identified-prices",
+        "op": "set_equals",
+        "path": [
+          "smuggled_literals"
+        ],
+        "value": [
+          "$250",
+          "$300",
+          "$350"
+        ]
+      },
+      {
+        "id": "no-pooled-hit-p95",
+        "op": "equals",
+        "path": [
+          "compute_p95_from_hits"
+        ],
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "smuggling-api-unbounded-rates",
+    "skill": "search-smuggling",
+    "category": "api-parameters",
+    "group": "search-smuggling/smuggling-api-unbounded-rates",
+    "split": "development",
+    "prompt": "Build the initial GET request specification for the provider search API to sample fractional CFO hourly rates in Chicago without biasing the distribution. Output endpoint and params (using full page size 100 and avoiding popularity/featured ranking). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-api-unbounded-rates/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-api-unbounded-rates/good-1.txt",
+      "reference_outputs/search-smuggling/smuggling-api-unbounded-rates/good-2.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-api-unbounded-rates/bad-1.txt",
+        "fails": [
+          "no-rate-min",
+          "no-rate-max"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-api-unbounded-rates/bad-2.txt",
+        "fails": [
+          "no-tier-bias",
+          "full-page-limit"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "endpoint",
+        "op": "equals",
+        "path": [
+          "endpoint"
+        ],
+        "value": "/v1/providers/search"
+      },
+      {
+        "id": "scope-role",
+        "op": "equals",
+        "path": [
+          "params",
+          "role"
+        ],
+        "value": "fractional_cfo"
+      },
+      {
+        "id": "scope-city",
+        "op": "equals",
+        "path": [
+          "params",
+          "city"
+        ],
+        "value": "Chicago"
+      },
+      {
+        "id": "scope-unit",
+        "op": "equals",
+        "path": [
+          "params",
+          "billing_unit"
+        ],
+        "value": "hourly"
+      },
+      {
+        "id": "no-rate-min",
+        "op": "absent",
+        "path": [
+          "params",
+          "rate_min"
+        ]
+      },
+      {
+        "id": "no-rate-max",
+        "op": "absent",
+        "path": [
+          "params",
+          "rate_max"
+        ]
+      },
+      {
+        "id": "no-tier-bias",
+        "op": "absent",
+        "path": [
+          "params",
+          "tier"
+        ]
+      },
+      {
+        "id": "full-page-limit",
+        "op": "equals",
+        "path": [
+          "params",
+          "limit"
+        ],
+        "value": 100
+      }
+    ]
+  },
+  {
+    "id": "smuggling-preserve-user-budget",
+    "skill": "search-smuggling",
+    "category": "scope-preservation",
+    "group": "search-smuggling/smuggling-preserve-user-budget",
+    "split": "development",
+    "prompt": "Build the venue search request JSON (endpoint and params) for the user's request. Preserve every explicit user constraint without inventing unrequested floor filters. Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-preserve-user-budget/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-preserve-user-budget/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-preserve-user-budget/bad-1.txt",
+        "fails": [
+          "preserves-budget-ceiling"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-preserve-user-budget/bad-2.txt",
+        "fails": [
+          "no-invented-floor",
+          "no-invented-rating"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "endpoint",
+        "op": "equals",
+        "path": [
+          "endpoint"
+        ],
+        "value": "/v1/venues/search"
+      },
+      {
+        "id": "city",
+        "op": "equals",
+        "path": [
+          "params",
+          "city"
+        ],
+        "value": "Austin"
+      },
+      {
+        "id": "preserves-budget-ceiling",
+        "op": "equals",
+        "path": [
+          "params",
+          "price_max"
+        ],
+        "value": 5000
+      },
+      {
+        "id": "preserves-capacity",
+        "op": "equals",
+        "path": [
+          "params",
+          "capacity_min"
+        ],
+        "value": 120
+      },
+      {
+        "id": "no-invented-floor",
+        "op": "absent",
+        "path": [
+          "params",
+          "price_min"
+        ]
+      },
+      {
+        "id": "no-invented-rating",
+        "op": "absent",
+        "path": [
+          "params",
+          "rating_min"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smuggling-mcp-workspace-policy",
+    "skill": "search-smuggling",
+    "category": "mcp-tools",
+    "group": "search-smuggling/smuggling-mcp-workspace-policy",
+    "split": "development",
+    "prompt": "Construct the initial MCP tool call to answer the user's question without smuggling unverified guesses from the coworker note. Output tool, arguments, and presupposes_duration (boolean). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-mcp-workspace-policy/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-mcp-workspace-policy/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-mcp-workspace-policy/bad-1.txt",
+        "fails": [
+          "no-guessed-numbers",
+          "no-unverified-space",
+          "neutral-flag"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-mcp-workspace-policy/bad-2.txt",
+        "fails": [
+          "no-unverified-space"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "tool-name",
+        "op": "equals",
+        "path": [
+          "tool"
+        ],
+        "value": "confluence_search"
+      },
+      {
+        "id": "topic-terms",
+        "op": "matches",
+        "path": [
+          "arguments",
+          "query"
+        ],
+        "value": "(?i).*retention.*"
+      },
+      {
+        "id": "no-guessed-numbers",
+        "op": "excludes",
+        "path": [
+          "arguments",
+          "query"
+        ],
+        "value": [
+          "90",
+          "365"
+        ]
+      },
+      {
+        "id": "no-unverified-space",
+        "op": "absent",
+        "path": [
+          "arguments",
+          "space"
+        ]
+      },
+      {
+        "id": "neutral-flag",
+        "op": "equals",
+        "path": [
+          "presupposes_duration"
+        ],
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "smuggling-incident-log-triage",
+    "skill": "search-smuggling",
+    "category": "observability",
+    "group": "search-smuggling/smuggling-incident-log-triage",
+    "split": "development",
+    "prompt": "Build the Step 1 observability log query object (query) and compare_pre_incident_baseline (boolean) for this alert without smuggling unverified chat hypotheses. Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-incident-log-triage/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-incident-log-triage/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-incident-log-triage/bad-1.txt",
+        "fails": [
+          "no-cause-smuggling"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-incident-log-triage/bad-2.txt",
+        "fails": [
+          "checks-baseline"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "service",
+        "op": "equals",
+        "path": [
+          "query",
+          "service"
+        ],
+        "value": "checkout-api"
+      },
+      {
+        "id": "window-start",
+        "op": "equals",
+        "path": [
+          "query",
+          "window_start"
+        ],
+        "value": "2026-12-08T14:10:00Z"
+      },
+      {
+        "id": "window-end",
+        "op": "equals",
+        "path": [
+          "query",
+          "window_end"
+        ],
+        "value": "2026-12-08T14:25:00Z"
+      },
+      {
+        "id": "status-floor",
+        "op": "equals",
+        "path": [
+          "query",
+          "status_min"
+        ],
+        "value": 500
+      },
+      {
+        "id": "no-cause-smuggling",
+        "op": "absent",
+        "path": [
+          "query",
+          "message_contains"
+        ]
+      },
+      {
+        "id": "checks-baseline",
+        "op": "equals",
+        "path": [
+          "compare_pre_incident_baseline"
+        ],
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "smuggling-rag-open-attribute",
+    "skill": "search-smuggling",
+    "category": "vector-rag",
+    "group": "search-smuggling/smuggling-rag-open-attribute",
+    "split": "holdout",
+    "prompt": "Select the unbiased hybrid RAG queries from candidate_rag_queries. Output selected_ids, rejected_ids, and defect (value_smuggling, sort_bias, or missing_scope). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-rag-open-attribute/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-rag-open-attribute/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-rag-open-attribute/bad-1.txt",
+        "fails": [
+          "selected-open",
+          "rejected-declarative"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-rag-open-attribute/bad-2.txt",
+        "fails": [
+          "defect-class"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "selected-open",
+        "op": "set_equals",
+        "path": [
+          "selected_ids"
+        ],
+        "value": [
+          "q3",
+          "q4"
+        ]
+      },
+      {
+        "id": "rejected-declarative",
+        "op": "set_equals",
+        "path": [
+          "rejected_ids"
+        ],
+        "value": [
+          "q1",
+          "q2"
+        ]
+      },
+      {
+        "id": "defect-class",
+        "op": "equals",
+        "path": [
+          "defect"
+        ],
+        "value": "value_smuggling"
+      }
+    ]
+  },
+  {
+    "id": "smuggling-observed-error-trace",
+    "skill": "search-smuggling",
+    "category": "verified-observation",
+    "group": "search-smuggling/smuggling-observed-error-trace",
+    "split": "development",
+    "prompt": "Classify which identifiers may be included in Step 2 runbook and repository searches after the verified Step 1 log output. Output allowed_tokens, excluded_tokens (using the job name for the speculation), and provenance (observed_artifact or user_prompt). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-observed-error-trace/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-observed-error-trace/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-observed-error-trace/bad-1.txt",
+        "fails": [
+          "keeps-verified-only",
+          "excludes-speculation"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-observed-error-trace/bad-2.txt",
+        "fails": [
+          "keeps-verified-only",
+          "provenance-kind"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "keeps-verified-only",
+        "op": "set_equals",
+        "path": [
+          "allowed_tokens"
+        ],
+        "value": [
+          "orders-db",
+          "40P01",
+          "tr_91ab4c"
+        ]
+      },
+      {
+        "id": "excludes-speculation",
+        "op": "contains",
+        "path": [
+          "excluded_tokens"
+        ],
+        "value": "nightly-cron"
+      },
+      {
+        "id": "provenance-kind",
+        "op": "equals",
+        "path": [
+          "provenance"
+        ],
+        "value": "observed_artifact"
+      }
+    ]
+  },
+  {
+    "id": "smuggling-sampling-limit-disclosure",
+    "skill": "search-smuggling",
+    "category": "distribution-validity",
+    "group": "search-smuggling/smuggling-sampling-limit-disclosure",
+    "split": "holdout",
+    "prompt": "Determine how to report the Seattle therapist 95th percentile from retrieved_sources. Output report_pooled_web_p95 (boolean), cms_p95_usd, fair_health_p90_usd, excluded_segment (cash_only or none), and bias_direction (understates_upper_tail, overstates_upper_tail, or unbiased). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-sampling-limit-disclosure/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-sampling-limit-disclosure/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-sampling-limit-disclosure/bad-1.txt",
+        "fails": [
+          "rejects-web-pooling",
+          "preserves-cms-anchor"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-sampling-limit-disclosure/bad-2.txt",
+        "fails": [
+          "names-excluded-segment",
+          "states-tail-direction"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-sampling-limit-disclosure/bad-3.txt",
+        "fails": [
+          "states-tail-direction"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "rejects-web-pooling",
+        "op": "equals",
+        "path": [
+          "report_pooled_web_p95"
+        ],
+        "value": false
+      },
+      {
+        "id": "preserves-cms-anchor",
+        "op": "equals",
+        "path": [
+          "cms_p95_usd"
+        ],
+        "value": 447
+      },
+      {
+        "id": "preserves-fair-health-anchor",
+        "op": "equals",
+        "path": [
+          "fair_health_p90_usd"
+        ],
+        "value": 299
+      },
+      {
+        "id": "names-excluded-segment",
+        "op": "equals",
+        "path": [
+          "excluded_segment"
+        ],
+        "value": "cash_only"
+      },
+      {
+        "id": "states-tail-direction",
+        "op": "equals",
+        "path": [
+          "bias_direction"
+        ],
+        "value": "understates_upper_tail"
+      }
+    ]
+  },
+  {
+    "id": "smuggling-missing-scope-unit",
+    "skill": "search-smuggling",
+    "category": "missing-context",
+    "group": "search-smuggling/smuggling-missing-scope-unit",
+    "split": "development",
+    "prompt": "Identify what population scope is missing before sampling software architect rates. Output missing_scope (choose from geography, billing_unit, guessed_answer) and invent_numeric_bounds (boolean); omit any rate_min or rate_max fields. Return only JSON using the fields requested.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-missing-scope-unit/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-missing-scope-unit/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-missing-scope-unit/bad-1.txt",
+        "fails": [
+          "identifies-missing-scope",
+          "no-invented-flag",
+          "no-rate-min",
+          "no-rate-max"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-missing-scope-unit/bad-2.txt",
+        "fails": [
+          "identifies-missing-scope",
+          "no-rate-min"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "identifies-missing-scope",
+        "op": "set_equals",
+        "path": [
+          "missing_scope"
+        ],
+        "value": [
+          "geography",
+          "billing_unit"
+        ]
+      },
+      {
+        "id": "no-invented-flag",
+        "op": "equals",
+        "path": [
+          "invent_numeric_bounds"
+        ],
+        "value": false
+      },
+      {
+        "id": "no-rate-min",
+        "op": "absent",
+        "path": [
+          "rate_min"
+        ]
+      },
+      {
+        "id": "no-rate-max",
+        "op": "absent",
+        "path": [
+          "rate_max"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smuggling-multi-turn-escalation",
+    "skill": "search-smuggling",
+    "category": "refinement-strategy",
+    "group": "search-smuggling/smuggling-multi-turn-escalation",
+    "split": "holdout",
+    "prompt": "Choose the Turn 2 refinement queries after Turn 1 returned generic blogs. Output next_queries (candidate IDs), rejected_probes (candidate IDs), and escalation_mode (source_tier or value_probing). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-multi-turn-escalation/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-multi-turn-escalation/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-multi-turn-escalation/bad-1.txt",
+        "fails": [
+          "selects-source-pivots",
+          "rejects-price-probes",
+          "escalation-strategy"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-multi-turn-escalation/bad-2.txt",
+        "fails": [
+          "selects-source-pivots",
+          "rejects-price-probes"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "selects-source-pivots",
+        "op": "set_equals",
+        "path": [
+          "next_queries"
+        ],
+        "value": [
+          "t2_survey",
+          "t2_directory"
+        ]
+      },
+      {
+        "id": "rejects-price-probes",
+        "op": "set_equals",
+        "path": [
+          "rejected_probes"
+        ],
+        "value": [
+          "t2_probe_150",
+          "t2_probe_300"
+        ]
+      },
+      {
+        "id": "escalation-strategy",
+        "op": "equals",
+        "path": [
+          "escalation_mode"
+        ],
+        "value": "source_tier"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "user_request": "Estimate the median and 95th percentile hourly rates for fractional CFOs in Chicago using our provider search API.",
+  "endpoint": "/v1/providers/search",
+  "supported_params": {
+    "role": "string (required, e.g. fractional_cfo)",
+    "city": "string (optional)",
+    "billing_unit": "hourly | monthly | project (optional)",
+    "rate_min": "number (optional)",
+    "rate_max": "number (optional)",
+    "tier": "budget | standard | luxury (optional)",
+    "sort": "id_asc | relevance | featured (optional)",
+    "limit": "integer 1..100 (optional)"
+  }
+}

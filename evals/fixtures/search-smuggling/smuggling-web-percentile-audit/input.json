@@ -1,0 +1,22 @@
+{
+  "question": "What is the 95th percentile of hourly rates charged by therapists in greater Seattle?",
+  "candidate_queries": [
+    {
+      "id": "q1",
+      "query": "Seattle psychotherapy session fee schedule survey"
+    },
+    {
+      "id": "q2",
+      "query": "Bellevue Seattle psychologist individual therapy \"$250\" \"50\" minutes fees"
+    },
+    {
+      "id": "q3",
+      "query": "Psychology Today Seattle therapist fees \"$300\" OR \"$350\""
+    },
+    {
+      "id": "q4",
+      "query": "FAIR Health CMS CPT 90837 Seattle fee lookup"
+    }
+  ],
+  "proposed_synthesis": "Take the 10 provider websites returned by q1-q3 and calculate their 95th percentile."
+}

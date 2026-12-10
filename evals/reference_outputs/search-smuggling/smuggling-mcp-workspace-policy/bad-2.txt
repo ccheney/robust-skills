@@ -1,0 +1,8 @@
+{
+  "tool": "confluence_search",
+  "arguments": {
+    "query": "enterprise audit log retention policy",
+    "space": "LEGAL"
+  },
+  "presupposes_duration": false
+}

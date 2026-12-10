@@ -1,0 +1,11 @@
+{
+  "user_request": "Find event venues in Austin under $5000 that hold at least 120 guests.",
+  "endpoint": "/v1/venues/search",
+  "supported_params": {
+    "city": "string",
+    "price_min": "integer",
+    "price_max": "integer",
+    "capacity_min": "integer",
+    "rating_min": "number"
+  }
+}

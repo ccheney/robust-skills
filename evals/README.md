@@ -1,8 +1,8 @@
 # Skill evaluations
 
 Run these evaluations locally to find missing skill guidance, routing mistakes,
-and regressions. The suite has **112 artifact tasks across all 11 skills**, **226
-routing requests**, and **371 grader controls** (alternative correct answers and
+and regressions. The suite has **122 artifact tasks across all 12 skills**, **247
+routing requests**, and **404 grader controls** (alternative correct answers and
 deliberate semantic mistakes). See [COVERAGE.md](COVERAGE.md) for every scenario.
 There is no CI workflow and no automatic report upload.
 
@@ -34,7 +34,7 @@ Configure a free-tier Google account as described below, then run:
 # Four routing requests and three paired artifact tasks: 10 trials.
 python3 -m evals.runner --profile smoke --output evals/results/smoke
 
-# One development task per skill, paired with no-skill answers: 22 trials.
+# One development task per skill, paired with no-skill answers: 24 trials.
 python3 -m evals.runner --profile coverage --max-requests 100 \
   --output evals/results/coverage
 
@@ -55,7 +55,7 @@ Development is the default split. Select `--split holdout` for reserved
 measurement cases or `--split all` for the complete inventory. `--case ID` is
 repeatable and must name a case in the selected profile. `--skill`, `--suite`
 and `--split` combine as filters. The full suite with both splits and the default
-candidate/no-skill arms contains 450 trials before repetitions; it is unlikely
+candidate/no-skill arms contains 491 trials before repetitions; it is unlikely
 to fit a small free quota in one run.
 
 To continue after a quota reset, repeat the same command with `--resume` and the
@@ -106,6 +106,7 @@ and contributes no automated task scores.
 | Mermaid | Actual SVG rendering, normalized nodes/edges, messages, cardinalities, inheritance and task dependencies | Pinned Mermaid; no subjective diagram-quality score |
 | Bazel | Buildifier syntax plus declared dependencies, visibility, tools, Bzlmod and configuration decisions | Declarative Starlark subset; does not run a full Bazel build or download toolchains |
 | DDD / FSD | Domain behavior modules, dependency graphs, ownership, transactions and explicit structured decisions | Structured architecture exercises, not proof of a complete application design |
+| Search / query formulation | Neutral query selection, smuggled literal rejection, API/MCP/log filter contracts, user-constraint preservation and sampling-limit disclosure | Structured retrieval contracts, not live search engine rankings |
 | Slack / Teams | Payload invariants, content/identity preservation, escaping, surface/method contracts and Teams linter | Targeted constraints, not complete vendor schemas or live delivery/rendering |
 
 Checks focus on observable results and accept legitimate alternatives: import

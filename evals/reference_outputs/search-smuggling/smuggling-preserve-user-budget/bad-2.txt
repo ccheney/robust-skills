@@ -1,0 +1,10 @@
+{
+  "endpoint": "/v1/venues/search",
+  "params": {
+    "city": "Austin",
+    "price_min": 2500,
+    "price_max": 5000,
+    "capacity_min": 120,
+    "rating_min": 4.7
+  }
+}

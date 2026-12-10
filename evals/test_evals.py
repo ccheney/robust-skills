@@ -67,7 +67,7 @@ class CatalogTests(unittest.TestCase):
     def test_no_answers_or_personal_skills_in_catalog(self):
         _, texts = snapshot(ROOT)
         self.assertTrue(all(p.startswith("skills/") for p in texts))
-        self.assertEqual(len(Catalog(texts).entries), 11)
+        self.assertEqual(len(Catalog(texts).entries), 12)
 
     def test_reference_access_and_ranges(self):
         catalog = Catalog(TEXTS)

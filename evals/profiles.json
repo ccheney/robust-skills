@@ -29,7 +29,8 @@
       "slack-table-rows",
       "slack-escape-untrusted",
       "graph",
-      "teams-graph-renderer"
+      "teams-graph-renderer",
+      "smuggling-api-unbounded-rates"
     ]
   }
 }

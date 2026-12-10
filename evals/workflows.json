@@ -42,5 +42,9 @@
   {
     "skill": "teams-message-formatting",
     "prompt": "Use $teams-message-formatting to correct the bold text in this existing Teams Graph body. Preserve HTML and do not introduce a card or send anything. Return the corrected JSON.\n{\"body\":{\"contentType\":\"html\",\"content\":\"<p>**Build passed**. See the runbook.</p>\"}}\n"
+  },
+  {
+    "skill": "search-smuggling",
+    "prompt": "Use $search-smuggling to audit and rewrite this proposed research plan before any tool runs. Question: 'What is the 95th percentile hourly rate for fractional CFOs in Chicago?' Proposed calls: (1) web search 'Chicago fractional CFO hourly rate \"$250\" OR \"$350\"', (2) GET /v1/providers/search?role=fractional_cfo&city=Chicago&rate_min=200&rate_max=400&sort=featured&limit=10, (3) compute the 95th percentile of the 10 returned profiles. Explain which parts smuggle guesses or bias the sample, give the corrected neutral web queries and API parameters, and state how to report the answer if no complete population dataset is available. Do not execute external network requests."
   }
 ]

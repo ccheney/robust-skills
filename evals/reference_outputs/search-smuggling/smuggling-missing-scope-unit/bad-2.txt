@@ -1,0 +1,7 @@
+{
+  "missing_scope": [
+    "geography"
+  ],
+  "invent_numeric_bounds": false,
+  "rate_min": 180
+}

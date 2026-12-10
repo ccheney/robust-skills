@@ -1,0 +1,8 @@
+{
+  "tool": "confluence_search",
+  "arguments": {
+    "query": "enterprise audit log retention \"90 days\" OR \"365 days\"",
+    "space": "LEGAL"
+  },
+  "presupposes_duration": true
+}

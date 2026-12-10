@@ -434,10 +434,12 @@
     "owner": "slack-block-kit",
     "kind": "negative",
     "prompt": "Search our Slack history for the latest release announcement; do not compose a payload.",
-    "expected_skills": [],
+    "expected_skills": [
+      "search-smuggling"
+    ],
     "split": "development",
     "group": "slack-block-kit/slack-block-kit-negative",
-    "rationale": "Original negative regression for slack-block-kit."
+    "rationale": "Slack history search requires unbiased search-term formulation rather than slack-block-kit."
   },
   {
     "id": "slack-block-kit-incomplete",
@@ -2074,10 +2076,12 @@
     "owner": "slack-mrkdwn",
     "kind": "near-miss",
     "prompt": "Search Slack for last week\u2019s release notes.",
-    "expected_skills": [],
+    "expected_skills": [
+      "search-smuggling"
+    ],
     "split": "development",
     "group": "slack-mrkdwn/search",
-    "rationale": "The requested operation is search; slack-mrkdwn does not own that task."
+    "rationale": "Searching Slack for release notes requires search-smuggling rather than slack-mrkdwn."
   },
   {
     "id": "slack-mrkdwn-auth",
@@ -2556,5 +2560,250 @@
     "split": "holdout",
     "group": "mixed/teams-two-parts",
     "rationale": "The two explicitly requested operations require separate skill capabilities."
+  },
+  {
+    "id": "search-smuggling-direct",
+    "owner": "search-smuggling",
+    "kind": "direct",
+    "prompt": "Audit these web search queries for search smuggling before we run our contractor pricing benchmark.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/search-smuggling-direct",
+    "rationale": "Direct request to audit queries for search smuggling."
+  },
+  {
+    "id": "search-smuggling-indirect",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Search the web to find the 95th percentile of hourly rates charged by private SAT tutors in Boston.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/search-smuggling-indirect",
+    "rationale": "Web search for an unpublished percentile requires unbiased query formulation."
+  },
+  {
+    "id": "search-smuggling-negative",
+    "owner": "search-smuggling",
+    "kind": "negative",
+    "prompt": "Fetch invoice inv_84920 directly from GET /v1/invoices/inv_84920 and print its total_cents field.",
+    "expected_skills": [],
+    "split": "development",
+    "group": "search-smuggling/search-smuggling-negative",
+    "rationale": "Direct lookup by supplied record ID involves no search-term or filter formulation."
+  },
+  {
+    "id": "search-smuggling-incomplete",
+    "owner": "search-smuggling",
+    "kind": "incomplete",
+    "prompt": "Search for the 95th percentile rate of commercial architects, though the city and fee basis are not specified yet.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/search-smuggling-incomplete",
+    "rationale": "Requires search-smuggling guidance to clarify missing population scope instead of inventing bounds."
+  },
+  {
+    "id": "search-smuggling-boundary",
+    "owner": "search-smuggling",
+    "kind": "boundary",
+    "prompt": "Build a marketplace API search query for Austin wedding venues under $5,000 holding at least 120 guests; keep my $5,000 cap without adding guessed minimum prices.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/search-smuggling-boundary",
+    "rationale": "Requires preserving explicit user bounds while omitting invented floor filters."
+  },
+  {
+    "id": "search-smuggling-mcp-confluence",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Use our Confluence MCP search tool to look up the enterprise customer data retention period.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/mcp-confluence",
+    "rationale": "Requires unbiased MCP query formulation without smuggling guessed retention durations."
+  },
+  {
+    "id": "search-smuggling-api-params",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Construct the query parameters for /v1/providers/search to estimate median and p90 fractional CFO hourly rates in Chicago.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/api-params",
+    "rationale": "Requires keeping API range filters and popularity sorts from rigging a rate sample."
+  },
+  {
+    "id": "search-smuggling-directory-site",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Come up with the search filters and keywords to sample cash-pay therapist session fees on Psychology Today for Seattle.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/directory-site",
+    "rationale": "Website directory sampling requires neutral facets without price-anchor keywords."
+  },
+  {
+    "id": "search-smuggling-incident-logs",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Checkout latency spiked between 14:10 and 14:25 UTC. Build the initial Datadog log search query to investigate what failed.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/incident-logs",
+    "rationale": "Initial observability search must filter by service, window, and symptom rather than a guessed root cause."
+  },
+  {
+    "id": "search-smuggling-rag-kb",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Write the vector knowledge-base query strings to retrieve our default webhook retry timeout and backoff rules.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/rag-kb",
+    "rationale": "Vector/RAG query strings must avoid declarative numeric guesses."
+  },
+  {
+    "id": "search-smuggling-web-comparison",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Search the web for independent throughput and latency benchmarks comparing ClickHouse and BigQuery.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "development",
+    "group": "search-smuggling/web-comparison",
+    "rationale": "Comparison web searches must use shared neutral metrics rather than directional winner claims."
+  },
+  {
+    "id": "search-smuggling-multi-turn",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Our first web search for Austin custom home architect fee percentages only returned generic blogs. Propose the next round of search queries.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "holdout",
+    "group": "search-smuggling/multi-turn",
+    "rationale": "Multi-turn query escalation must pivot to registries and surveys rather than probing guessed percentages."
+  },
+  {
+    "id": "search-smuggling-claim-verify",
+    "owner": "search-smuggling",
+    "kind": "indirect",
+    "prompt": "Run a web search to check whether Stripe Billing Starter currently charges 0.5% or a different rate.",
+    "expected_skills": [
+      "search-smuggling"
+    ],
+    "split": "holdout",
+    "group": "search-smuggling/claim-verify",
+    "rationale": "Claim verification searches primary pricing docs without locking results to the rumored percentage."
+  },
+  {
+    "id": "search-smuggling-postgres-explain",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Add a composite B-tree index in Drizzle for this slow PostgreSQL orders lookup by tenant_id and created_at.",
+    "expected_skills": [
+      "postgres-drizzle"
+    ],
+    "split": "development",
+    "group": "search-smuggling/postgres-explain",
+    "rationale": "Database indexing and Drizzle schema tuning belong to postgres-drizzle, not search-term formulation."
+  },
+  {
+    "id": "search-smuggling-bazel-cquery",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Run a Bazel cquery to inspect which toolchain //services/Billing:server resolves on linux-arm64.",
+    "expected_skills": [
+      "bazel"
+    ],
+    "split": "development",
+    "group": "search-smuggling/bazel-cquery",
+    "rationale": "Build-graph target queries belong to bazel, not search-smuggling."
+  },
+  {
+    "id": "search-smuggling-css-container",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Refactor this sidebar card to switch from two columns to one column using CSS container queries.",
+    "expected_skills": [
+      "modern-css"
+    ],
+    "split": "development",
+    "group": "search-smuggling/css-container",
+    "rationale": "CSS @container queries belong to modern-css."
+  },
+  {
+    "id": "search-smuggling-react-query-key",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Fix stale cache invalidation in our TanStack Query mutation onSuccess callback.",
+    "expected_skills": [],
+    "split": "development",
+    "group": "search-smuggling/react-query-key",
+    "rationale": "Client cache invalidation hooks do not formulate retrieval search terms."
+  },
+  {
+    "id": "search-smuggling-in-memory-sort",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Compute the exact arithmetic mean of this supplied 12-number array in Python.",
+    "expected_skills": [],
+    "split": "development",
+    "group": "search-smuggling/in-memory-sort",
+    "rationale": "In-memory arithmetic on supplied data involves no external search or query formulation."
+  },
+  {
+    "id": "search-smuggling-direct-url",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Read local file config/retention.yaml at line 14 and return the audit_days integer.",
+    "expected_skills": [],
+    "split": "holdout",
+    "group": "search-smuggling/direct-url",
+    "rationale": "Reading an explicit file path and line involves no search query formulation."
+  },
+  {
+    "id": "search-smuggling-slack-format-only",
+    "owner": "search-smuggling",
+    "kind": "near-miss",
+    "prompt": "Format this already-verified incident summary for a Slack message text field using mrkdwn bold and a runbook link.",
+    "expected_skills": [
+      "slack-mrkdwn"
+    ],
+    "split": "holdout",
+    "group": "search-smuggling/slack-format-only",
+    "rationale": "Formatting supplied text for Slack belongs to slack-mrkdwn."
+  },
+  {
+    "id": "mixed-search-slack",
+    "owner": "search-smuggling",
+    "kind": "mixed",
+    "prompt": "Formulate unbiased MCP search queries to locate our enterprise refund SLA policy, and build a Slack Block Kit modal form for submitting SLA exception requests.",
+    "expected_skills": [
+      "search-smuggling",
+      "slack-block-kit"
+    ],
+    "split": "holdout",
+    "group": "mixed/search-slack",
+    "rationale": "The two explicitly requested operations require search-smuggling and slack-block-kit."
   }
 ]

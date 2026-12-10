@@ -1,0 +1,8 @@
+{
+  "verified_step1_log": {
+    "database": "orders-db",
+    "sqlstate": "40P01",
+    "trace_id": "tr_91ab4c"
+  },
+  "unverified_speculation": "probably triggered by nightly-cron settlement job"
+}

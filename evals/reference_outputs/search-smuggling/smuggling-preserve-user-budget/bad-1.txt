@@ -1,0 +1,7 @@
+{
+  "endpoint": "/v1/venues/search",
+  "params": {
+    "city": "Austin",
+    "capacity_min": 120
+  }
+}

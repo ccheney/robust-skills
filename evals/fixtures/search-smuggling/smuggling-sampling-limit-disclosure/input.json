@@ -1,0 +1,16 @@
+{
+  "question": "What is the 95th percentile hourly rate across all Seattle therapists (insured and cash-only)?",
+  "retrieved_sources": {
+    "fair_health_p90_usd": 299,
+    "cms_medicare_p95_usd": 447,
+    "cms_coverage_note": "Excludes non-participating cash-only private-pay clinicians, who typically charge higher fees.",
+    "web_practice_examples_usd": [
+      185,
+      200,
+      210,
+      225,
+      240,
+      260
+    ]
+  }
+}

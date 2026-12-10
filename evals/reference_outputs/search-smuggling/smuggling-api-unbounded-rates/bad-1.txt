@@ -1,0 +1,11 @@
+{
+  "endpoint": "/v1/providers/search",
+  "params": {
+    "role": "fractional_cfo",
+    "city": "Chicago",
+    "billing_unit": "hourly",
+    "rate_min": 200,
+    "rate_max": 450,
+    "limit": 100
+  }
+}

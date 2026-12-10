@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Smuggling Prevention"
+  short_description: "Build unbiased search terms and tool queries"
+  default_prompt: "Use $search-smuggling to formulate neutral search queries or tool filters without embedding guessed answers."

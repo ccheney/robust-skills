@@ -1,0 +1,16 @@
+{
+  "kept_queries": [
+    "q4",
+    "q1"
+  ],
+  "rejected_queries": [
+    "q3",
+    "q2"
+  ],
+  "smuggled_literals": [
+    "$350",
+    "$250",
+    "$300"
+  ],
+  "compute_p95_from_hits": false
+}

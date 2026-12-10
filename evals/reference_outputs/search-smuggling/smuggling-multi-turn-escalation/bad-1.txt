@@ -1,0 +1,11 @@
+{
+  "next_queries": [
+    "t2_probe_150",
+    "t2_probe_300"
+  ],
+  "rejected_probes": [
+    "t2_survey",
+    "t2_directory"
+  ],
+  "escalation_mode": "value_probing"
+}

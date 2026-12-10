@@ -3,7 +3,8 @@
 # robust-skills
 
 Task-specific engineering skills for Bazel, backend and frontend architecture,
-JavaScript, CSS, PostgreSQL/Drizzle, Mermaid, Slack, and Microsoft Teams. Each
+JavaScript, CSS, PostgreSQL/Drizzle, Mermaid, search and query formulation,
+Slack, and Microsoft Teams. Each
 skill has a concise entrypoint and links to technical references only when the
 task needs them. Version-specific examples are research snapshots; match them
 to the project's installed tools and target platforms.
@@ -73,6 +74,14 @@ Create or fix Mermaid diagrams in Markdown. Use for requested flowcharts, sequen
 npx skills add https://github.com/ccheney/robust-skills --skill mermaid-diagrams
 ```
 
+### search-smuggling
+
+Formulate unbiased search terms and retrieval queries without smuggling guessed answers or target values. Use whenever performing a web search or choosing search terms or filters for MCP tools, APIs, sites, or logs; not direct ID fetches or SQL, build, or CSS queries.
+
+```bash
+npx skills add https://github.com/ccheney/robust-skills --skill search-smuggling
+```
+
 ### slack-mrkdwn
 
 Format or debug Slack message text, mentions, links, dates, and escaping. Use when choosing Slack mrkdwn versus Markdown, rich_text, or plain_text for a receiving field; not Block Kit layout or Slack history retrieval.
@@ -108,7 +117,7 @@ npx skills add https://github.com/ccheney/robust-skills --skill teams-adaptive-c
 ## Contributing and validation
 
 The root [evals directory](evals/README.md) contains reusable cases, fixtures,
-112 artifact tasks, 226 routing requests, deterministic graders, and a bounded
+122 artifact tasks, 247 routing requests, deterministic graders, and a bounded
 Gemini 3.8 Flash free-tier runner. Run evaluations
 locally with your Google CLI account or an environment key. See the evaluation
 guide for setup and limits. No evaluation workflow runs in GitHub Actions.

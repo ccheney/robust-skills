@@ -1,0 +1,10 @@
+{
+  "allowed_tokens": [
+    "orders-db",
+    "40P01",
+    "tr_91ab4c",
+    "nightly-cron"
+  ],
+  "excluded_tokens": [],
+  "provenance": "observed_artifact"
+}

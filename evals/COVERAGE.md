@@ -1,6 +1,6 @@
 # Coverage inventory
 
-112 automated artifact tasks and 226 automatic-selection requests cover all 11 skills. The 11 prompts in `workflows.json` remain separate manual review exercises. Counts describe authored coverage, not model pass rates.
+122 automated artifact tasks and 247 automatic-selection requests cover all 12 skills. The 12 prompts in `workflows.json` remain separate manual review exercises. Counts describe authored coverage, not model pass rates.
 
 | Skill | Tasks | Development / holdout | Positive controls | Counterexamples | Routing | Grading methods |
 |---|---:|---:|---:|---:|---:|---|
@@ -11,12 +11,13 @@
 | modern-css | 10 | 8 / 2 | 17 | 20 | 20 | css-runtime |
 | modern-javascript | 10 | 8 / 2 | 14 | 20 | 21 | javascript-runtime |
 | postgres-drizzle | 10 | 6 / 4 | 16 | 21 | 20 | drizzle-runtime, postgres-runtime |
+| search-smuggling | 10 | 7 / 3 | 12 | 21 | 21 | contract |
 | slack-block-kit | 10 | 8 / 2 | 11 | 21 | 21 | contract, slack-contract |
 | slack-mrkdwn | 10 | 7 / 3 | 11 | 21 | 20 | contract, javascript-runtime |
 | teams-adaptive-cards | 10 | 7 / 3 | 10 | 20 | 21 | teams, teams-contract |
 | teams-message-formatting | 10 | 6 / 4 | 12 | 20 | 20 | contract, javascript-runtime, markup-contract |
 
-Routing counts use the owning skill; mixed requests also expect other skills. Each skill has 20 individual routing requests, plus six mixed requests across the inventory.
+Routing counts use the owning skill; mixed requests also expect other skills. Each skill has 20 individual routing requests, plus seven mixed requests across the inventory.
 
 ## Task scenarios
 
@@ -114,6 +115,19 @@ Each linked JSON entry includes its raw inputs, outcome assertions, alternative 
 - `postgres-tenant-rls` — tenant-isolation; development; 6 named task checks.
 - `postgres-atomic-reservation` — concurrency; holdout; 5 named task checks.
 - `drizzle-stable-schema` — orm-compatibility; holdout; 7 named task checks.
+
+### [search-smuggling](tasks/search-smuggling.json)
+
+- `smuggling-web-percentile-audit` — query-auditing; development; 4 named task checks.
+- `smuggling-api-unbounded-rates` — api-parameters; development; 8 named task checks.
+- `smuggling-preserve-user-budget` — scope-preservation; development; 6 named task checks.
+- `smuggling-mcp-workspace-policy` — mcp-tools; development; 5 named task checks.
+- `smuggling-incident-log-triage` — observability; development; 6 named task checks.
+- `smuggling-rag-open-attribute` — vector-rag; holdout; 3 named task checks.
+- `smuggling-observed-error-trace` — verified-observation; development; 3 named task checks.
+- `smuggling-sampling-limit-disclosure` — distribution-validity; holdout; 5 named task checks.
+- `smuggling-missing-scope-unit` — missing-context; development; 4 named task checks.
+- `smuggling-multi-turn-escalation` — refinement-strategy; holdout; 3 named task checks.
 
 ### [slack-block-kit](tasks/slack-block-kit.json)
 

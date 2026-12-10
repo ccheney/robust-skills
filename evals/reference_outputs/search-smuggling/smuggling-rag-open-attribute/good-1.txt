@@ -1,0 +1,11 @@
+{
+  "selected_ids": [
+    "q3",
+    "q4"
+  ],
+  "rejected_ids": [
+    "q1",
+    "q2"
+  ],
+  "defect": "value_smuggling"
+}
