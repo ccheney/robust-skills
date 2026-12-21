@@ -1,8 +1,8 @@
 # Skill evaluations
 
 Run these evaluations locally to find missing skill guidance, routing mistakes,
-and regressions. The suite has **122 artifact tasks across all 12 skills**, **247
-routing requests**, and **404 grader controls** (alternative correct answers and
+and regressions. The suite has **124 artifact tasks across all 12 skills**, **247
+routing requests**, and **410 grader controls** (alternative correct answers and
 deliberate semantic mistakes). See [COVERAGE.md](COVERAGE.md) for every scenario.
 There is no CI workflow and no automatic report upload.
 
@@ -55,7 +55,7 @@ Development is the default split. Select `--split holdout` for reserved
 measurement cases or `--split all` for the complete inventory. `--case ID` is
 repeatable and must name a case in the selected profile. `--skill`, `--suite`
 and `--split` combine as filters. The full suite with both splits and the default
-candidate/no-skill arms contains 491 trials before repetitions; it is unlikely
+candidate/no-skill arms contains 495 trials before repetitions; it is unlikely
 to fit a small free quota in one run.
 
 To continue after a quota reset, repeat the same command with `--resume` and the

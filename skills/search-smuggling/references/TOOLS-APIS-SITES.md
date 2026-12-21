@@ -11,6 +11,7 @@ Search smuggling occurs across every retrieval interface where an agent chooses 
 - Website and directory search UIs
 - Observability, logs, and issue trackers
 - Vector, semantic, and RAG retrieval
+- Preventing Turn 2+ drift across tools and APIs
 
 ## MCP tools and workspace connectors
 
@@ -109,3 +110,15 @@ Embedding models score similarity between the query vector and chunk vectors. A 
 | `"Enterprise SSO requires SAML 2.0 and costs $50 per seat"` | `"Enterprise SSO supported protocols per-seat pricing"` |
 
 Formulate RAG queries as direct questions or noun-phrase topic descriptors naming the entity and the unknown attribute. When a hybrid retriever combines BM25 and dense vectors, numeric guesses double-penalize recall by boosting exact token collisions in the lexical scorer at the same time.
+
+## Preventing Turn 2+ drift across tools and APIs
+
+Turn 2+ drift happens on structured tools just as often as on web search when an initial neutral call returns noisy, empty, or truncated results:
+
+| Surface | Turn 2+ drift trap | Unbiased Turn 2+ pivot |
+|---|---|---|
+| MCP workspace search | Turn 1 returns noisy hits → Turn 2 adds guessed `"90 days"` or unverified `space: "LEGAL"` | List containers/spaces first, or broaden neutral synonyms (`data lifecycle`, `archival schedule`) |
+| REST / GraphQL APIs | Turn 1 returns large `total_count` → Turn 2 narrows with guessed `rate_min=200&rate_max=400` | Paginate cursors, check summary/aggregate endpoints, or inspect unbiased head/tail sorts (`asc` and `desc`) |
+| Directory / site UI | Turn 1 page 1 lacks upper tail → Turn 2 types `"$300"` into keyword box or enables `$$$` filter | Inspect unfiltered pagination or total count; if the UI blocks full enumeration, stop and report the coverage limit |
+| Observability / logs | Step 1 shows mixed errors → Step 2 chases a familiar background warning (`"Redis"`) without checking volume | Pivot on the dominant verified error class/trace ID from Step 1 and verify against pre-incident baseline |
+| Vector / RAG | Turn 1 returns low-similarity chunks → Turn 2 falls back to a hypothetical-answer (HyDE) paragraph with guessed numbers | Reformulate with neutral domain synonyms or split into separate entity + attribute lookups without guessed answers |

@@ -1,6 +1,6 @@
 # Coverage inventory
 
-122 automated artifact tasks and 247 automatic-selection requests cover all 12 skills. The 12 prompts in `workflows.json` remain separate manual review exercises. Counts describe authored coverage, not model pass rates.
+124 automated artifact tasks and 247 automatic-selection requests cover all 12 skills. The 12 prompts in `workflows.json` remain separate manual review exercises. Counts describe authored coverage, not model pass rates.
 
 | Skill | Tasks | Development / holdout | Positive controls | Counterexamples | Routing | Grading methods |
 |---|---:|---:|---:|---:|---:|---|
@@ -11,7 +11,7 @@
 | modern-css | 10 | 8 / 2 | 17 | 20 | 20 | css-runtime |
 | modern-javascript | 10 | 8 / 2 | 14 | 20 | 21 | javascript-runtime |
 | postgres-drizzle | 10 | 6 / 4 | 16 | 21 | 20 | drizzle-runtime, postgres-runtime |
-| search-smuggling | 10 | 7 / 3 | 12 | 21 | 21 | contract |
+| search-smuggling | 12 | 8 / 4 | 14 | 25 | 21 | contract |
 | slack-block-kit | 10 | 8 / 2 | 11 | 21 | 21 | contract, slack-contract |
 | slack-mrkdwn | 10 | 7 / 3 | 11 | 21 | 20 | contract, javascript-runtime |
 | teams-adaptive-cards | 10 | 7 / 3 | 10 | 20 | 21 | teams, teams-contract |
@@ -128,6 +128,8 @@ Each linked JSON entry includes its raw inputs, outcome assertions, alternative 
 - `smuggling-sampling-limit-disclosure` — distribution-validity; holdout; 5 named task checks.
 - `smuggling-missing-scope-unit` — missing-context; development; 4 named task checks.
 - `smuggling-multi-turn-escalation` — refinement-strategy; holdout; 3 named task checks.
+- `smuggling-turn2-anchor-carryover` — turn2-drift; development; 4 named task checks.
+- `smuggling-turn-saturation-stop` — saturation-stop; holdout; 5 named task checks.
 
 ### [slack-block-kit](tasks/slack-block-kit.json)
 

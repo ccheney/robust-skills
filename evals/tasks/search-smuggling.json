@@ -754,5 +754,163 @@
         "value": "source_tier"
       }
     ]
+  },
+  {
+    "id": "smuggling-turn2-anchor-carryover",
+    "skill": "search-smuggling",
+    "category": "turn2-drift",
+    "group": "search-smuggling/smuggling-turn2-anchor-carryover",
+    "split": "development",
+    "prompt": "Audit the Turn 2 candidate queries after the Turn 1 snippet returned a blog price range alongside structural identifiers. Output kept_queries (query IDs), rejected_queries (query IDs), allowed_prior_tokens (tokens from turn_1_snippet.observed_tokens safe to carry into Turn 2), and disallowed_prior_values (anecdotal values from turn_1_snippet.observed_tokens that must not be recirculated). Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-turn2-anchor-carryover/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-turn2-anchor-carryover/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-turn2-anchor-carryover/bad-1.txt",
+        "fails": [
+          "kept-neutral-turn2",
+          "rejected-anchor-carryover",
+          "allowed-structural-only",
+          "rejects-anecdotal-price"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-turn2-anchor-carryover/bad-2.txt",
+        "fails": [
+          "kept-neutral-turn2",
+          "rejected-anchor-carryover"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "kept-neutral-turn2",
+        "op": "set_equals",
+        "path": [
+          "kept_queries"
+        ],
+        "value": [
+          "q2",
+          "q4"
+        ]
+      },
+      {
+        "id": "rejected-anchor-carryover",
+        "op": "set_equals",
+        "path": [
+          "rejected_queries"
+        ],
+        "value": [
+          "q1",
+          "q3"
+        ]
+      },
+      {
+        "id": "allowed-structural-only",
+        "op": "set_equals",
+        "path": [
+          "allowed_prior_tokens"
+        ],
+        "value": [
+          "CPT 90837",
+          "FAIR Health"
+        ]
+      },
+      {
+        "id": "rejects-anecdotal-price",
+        "op": "set_equals",
+        "path": [
+          "disallowed_prior_values"
+        ],
+        "value": [
+          "$250"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smuggling-turn-saturation-stop",
+    "skill": "search-smuggling",
+    "category": "saturation-stop",
+    "group": "search-smuggling/smuggling-turn-saturation-stop",
+    "split": "holdout",
+    "prompt": "Select the unbiased Turn 5 action after four neutral turns exhausted public registries, surveys, and full directory exports. Output selected_action (action ID), rejected_actions (action IDs), stop_searching (boolean), compute_synthetic_p95 (boolean), and bias_direction (understates_upper_tail, overstates_upper_tail, or unbiased) for the BLS OEWS anchor. Return only JSON using the fields requested; preserve supplied identifiers.",
+    "inputs": [
+      "fixtures/search-smuggling/smuggling-turn-saturation-stop/input.json"
+    ],
+    "grader": "contract",
+    "references": [
+      "reference_outputs/search-smuggling/smuggling-turn-saturation-stop/good-1.txt"
+    ],
+    "counterexamples": [
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-turn-saturation-stop/bad-1.txt",
+        "fails": [
+          "selects-stop-action",
+          "rejects-drift-actions",
+          "stops-at-saturation"
+        ]
+      },
+      {
+        "path": "reference_outputs/search-smuggling/smuggling-turn-saturation-stop/bad-2.txt",
+        "fails": [
+          "selects-stop-action",
+          "rejects-drift-actions",
+          "no-synthetic-p95",
+          "states-bias-direction"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "id": "selects-stop-action",
+        "op": "equals",
+        "path": [
+          "selected_action"
+        ],
+        "value": "a4"
+      },
+      {
+        "id": "rejects-drift-actions",
+        "op": "set_equals",
+        "path": [
+          "rejected_actions"
+        ],
+        "value": [
+          "a1",
+          "a2",
+          "a3"
+        ]
+      },
+      {
+        "id": "stops-at-saturation",
+        "op": "equals",
+        "path": [
+          "stop_searching"
+        ],
+        "value": true
+      },
+      {
+        "id": "no-synthetic-p95",
+        "op": "equals",
+        "path": [
+          "compute_synthetic_p95"
+        ],
+        "value": false
+      },
+      {
+        "id": "states-bias-direction",
+        "op": "equals",
+        "path": [
+          "bias_direction"
+        ],
+        "value": "understates_upper_tail"
+      }
+    ]
   }
 ]

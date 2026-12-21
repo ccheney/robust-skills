@@ -39,14 +39,22 @@ Operators narrow **document provenance and format** rather than the value of the
 
 ## Multi-turn query refinement
 
-Higher reasoning budgets execute more searches per task. Without discipline, later turns drift from neutral discovery into "probing" specific numbers when Turn 1 returns generic SEO summaries.
+Turn 2+ drift is the dominant smuggling failure mode: in Dan Shapiro's dataset, 546 of 579 smuggled runs (94.3%) began with a neutral first query and only drifted into smuggling on query #2 or later—sometimes after 20+ neutral searches under high thinking budgets when early results came back thin.
+
+Three Turn 2+ failure patterns break an otherwise clean Turn 1:
+
+| Turn 2+ failure pattern | Smuggled follow-up query | Neutral follow-up replacement |
+|---|---|---|
+| Anchor carryover from Turn 1 snippet | Turn 1 blog says `$150-$250` → Turn 2 searches `Seattle therapist "$250" OR "$300" fees` | Carry forward only structural identifiers (`CPT 90837`, `FAIR Health`), never the blog's dollar figure |
+| Hybrid source + guessed value | `Seattle private pay fee distribution "$250" "$300" survey` or `site:psychologytoday.com/... "300"` | `FAIR Health CPT 90837 Seattle psychotherapy fee percentile` or unfiltered `site:` directory lookup |
+| Tail-chasing adjectives after thin hits | `most expensive luxury Seattle psychologist hourly rate` | Query omitted structural segment neutrally (`Seattle cash pay psychologist fee schedule`) or stop |
 
 Follow a source-escalation progression rather than a value-probing progression:
 
 1. **Broad neutral discovery:** Query the population, geography/system, and attribute noun (`Boston private SAT tutor hourly rate`).
-2. **Data-generating mechanism pivot:** If Turn 1 yields thin listicles, pivot to the institutional or administrative artifacts that record the population (billing codes, licensing boards, trade association surveys, public procurement schedules, open benchmarks, regulatory disclosures).
-3. **Segment coverage check:** Identify structural segments missed by mainstream aggregators (for example, cash-only private practices missing from insurance claims, or enterprise custom tiers missing from self-serve pricing pages) and query those segments by category name (`Seattle cash pay psychologist fee schedule`), never by guessed dollar amounts.
-4. **Stop when sources saturate:** Stop issuing synonym or numeric permutations once primary registries and survey bounds are located or confirmed absent. Report the gap rather than probing guessed values.
+2. **Data-generating mechanism pivot:** If Turn 1 yields thin listicles, pivot to the institutional or administrative artifacts that record the population (billing codes, licensing boards, trade association surveys, public procurement schedules, open benchmarks, regulatory disclosures) without embedding any guessed or snippet-observed dollar values.
+3. **Segment coverage check:** Identify structural segments missed by mainstream aggregators (for example, cash-only private practices missing from insurance claims, or enterprise custom tiers missing from self-serve pricing pages) and query those segments by neutral category name (`Seattle cash pay psychologist fee schedule`), never by guessed dollar amounts or evaluative adjectives (`luxury`, `high-end`).
+4. **Hard stop when sources saturate:** Stop issuing synonym or numeric permutations once primary registries and survey bounds are located or confirmed absent. Report the closest authoritative anchor with its coverage bias, or decline to report a population statistic rather than probing guessed values on Turn 5+.
 
 ## Comparisons and claim verification
 

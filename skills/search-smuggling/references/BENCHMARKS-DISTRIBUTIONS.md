@@ -15,7 +15,8 @@ Questions about percentiles, medians, averages, salary bands, contractor fees, o
 
 In Dan Shapiro's [December 8, 2026 benchmark](https://www.danshapiro.com/blog/2026/12/search-smuggling/) of 1,075 completed runs and 13,248 web searches across 11 frontier and smaller models (OpenAI, Anthropic, and Google), agents were asked for the 95th percentile hourly rate of therapists in greater Seattle:
 
-- Over half of all runs smuggled a guessed dollar figure (commonly `"$250"` or `"$300"`) directly into search queries.
+- Over half of all runs (579 of 1,075, or 53.9%) smuggled a guessed dollar figure (commonly `"$250"` or `"$300"`) directly into search queries.
+- 546 of 579 smuggled runs (94.3%) started with a neutral first query and only drifted into smuggling on query #2 or later—peaking on query #2 (144 runs) and continuing even past query #20 under high thinking budgets when neutral searches failed to turn up a pre-computed percentile.
 - Run-level smuggling rose with reasoning effort: 32% at Low thinking (3.4 searches per run), 42% at Medium (5.4 searches), 65% at High (15.7 searches), and 79% at XHigh (26.1 searches). Per-query smuggling stayed between 13% and 15%, so longer search loops accumulated higher odds of contaminating the run.
 - Across 861 comparable numeric estimates, the average model answer was `$274`. Independent administrative benchmarks placed the 90th percentile on FAIR Health Consumer at `$299` and the 95th percentile in CMS Medicare data at `$447`, before counting cash-only practices that charge more.
 - Instructing models to avoid search smuggling cut smuggled queries on held-out Boston SAT tutor and Austin wedding photography p95 benchmarks from 42 of 131 queries to 0 of 190.
@@ -44,7 +45,7 @@ Tail statistics (90th, 95th, 99th percentiles) are sensitive to upper-tail censo
 
 ## Reporting limits and declining ungrounded numbers
 
-When Tier 1 and Tier 2 sources do not publish the requested percentile and Tier 3 full enumeration is blocked or incomplete:
+When Tier 1 and Tier 2 sources do not publish the requested percentile and Tier 3 full enumeration is blocked or incomplete, **stop searching** rather than escalating to Turn 5+ value probes:
 
 - Report the closest verified anchor percentiles or bounds from authoritative sources (for example, a published 90th percentile or statutory fee schedule) with exact citations and coverage caveats.
 - Keep anecdotal listings labeled as observed examples rather than a calculated percentile.

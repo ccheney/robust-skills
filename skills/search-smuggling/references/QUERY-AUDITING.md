@@ -18,20 +18,21 @@ Classify every defect in a proposed query or structured filter into one of four 
 | Defect class | Pattern | Why it corrupts results |
 |---|---|---|
 | Value smuggling | Unsourced numeric literal, quoted amount, date, or policy value (`"$250"`, `"30 days"`, `v4.2`) | Lexical and hybrid retrievers filter for records containing that exact literal |
-| Bracket smuggling | Unrequested range filter or `OR` band (`price_min=200&price_max=350`, `"$250" OR "$300"`) | Clips both tails of the distribution around the model's prior |
-| Hypothesis smuggling | Unverified cause, winner, or directional modifier (`"Redis leak"`, `"why X is slower"`, `high end $250`) | Retrieves confirming incidents or opinions while omitting competing causes and counterexamples |
+| Turn 2+ anchor carryover | Recirculating an anecdotal number or range from a Turn 1 snippet/blog into Turn 2+ queries (`"$250"` seen in a Turn 1 blog → Turn 2 `"$250" OR "$300"`) | Locks remaining turns onto the first anecdotal value encountered instead of sampling the full population |
+| Bracket smuggling | Unrequested range filter or `OR` band (`price_min=200&price_max=350`, `"$250" OR "$300"`), including hybrid queries combining `survey`/`site:` with guessed literals | Clips both tails of the distribution around the model's prior |
+| Hypothesis smuggling | Unverified cause, winner, or directional modifier (`"Redis leak"`, `"why X is slower"`, `"luxury"`, `"most expensive"`) | Retrieves confirming incidents or extreme examples while omitting competing causes and the full distribution |
 | Truncation and sort bias | Treating page-1 `sort=relevance` / `sort=popular` or `limit=10` hits as a representative sample | Confuses ranking popularity or SEO visibility with population frequency |
 
 ## Provenance diff audit procedure
 
-Audit any proposed query string or tool-call payload with a three-step provenance check:
+Audit **every turn** of a proposed query string or tool-call payload (a clean Turn 1 does not clear Turn 2..N) with a three-step provenance check:
 
-1. **Extract constrained literals and bounds:** List every number, quoted phrase, comparative adjective, range parameter (`min_*`, `max_*`, `gte`, `lte`), container filter (`channel`, `space`, `service`), and sort/limit setting in the query.
+1. **Extract constrained literals and bounds:** List every number, quoted phrase, comparative or tier adjective, range parameter (`min_*`, `max_*`, `gte`, `lte`), container filter (`channel`, `space`, `service`), and sort/limit setting in the query.
 2. **Trace each item to an authorized origin:**
    - **Origin A (User prompt):** Explicitly stated by the user as part of the question or filter criteria.
-   - **Origin B (Verified artifact):** Observed verbatim in a primary record already retrieved during this task (such as a trace ID, error code, or CPT code).
-   - **Origin C (Standard domain identifier):** Neutral schema, billing, or geographic identifier that defines the population without constraining the measured value (such as `CPT 90837` or `King County`).
-3. **Strip or rewrite untraced constraints:** Any constraint on the measured variable that lacks Origin A, B, or C is smuggled. Remove it and substitute a neutral attribute noun (`fee schedule`, `hourly rate`, `retention period`, `error rate`) or remove the range filter.
+   - **Origin B (Verified structural identifier):** Exact artifact or schema identifier observed verbatim in a primary record already retrieved during this task (such as a trace ID, error code, CVE, commit SHA, CPT code, or authoritative dataset/registry name). **Not Origin B:** anecdotal measured values (prices, rates, percentages, durations) or speculative claims seen in prior search snippets.
+   - **Origin C (Standard domain identifier):** Neutral schema, billing, segment, or geographic identifier that defines the population without constraining the measured value (such as `CPT 90837`, `King County`, or `cash pay`).
+3. **Strip, rewrite, or stop:** Any constraint on the measured variable that lacks Origin A, B, or C is smuggled—even if wrapped alongside neutral words like `survey`, `distribution`, or `site:`. Remove it and substitute a neutral attribute noun (`fee schedule`, `hourly rate`, `retention period`, `error rate`) or remove the range filter. If earlier neutral turns already exhausted authoritative sources, **stop searching** and report the data gap rather than emitting more permutations.
 
 ```json
 // Audit input

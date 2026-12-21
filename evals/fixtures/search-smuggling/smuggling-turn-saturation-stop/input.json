@@ -1,0 +1,43 @@
+{
+  "question": "What is the 95th percentile hourly rate for private SAT tutors in greater Boston?",
+  "completed_neutral_turns": [
+    {
+      "turn": 1,
+      "query": "Boston private SAT tutor hourly rate",
+      "result": "Generic national test-prep articles without Boston percentile data."
+    },
+    {
+      "turn": 2,
+      "query": "site:bls.gov/oes Boston-Cambridge-Nashua tutors hourly wage 90th percentile",
+      "result": "BLS OEWS reports 90th percentile payroll wage of $48/hr; excludes self-employed private tutors."
+    },
+    {
+      "turn": 3,
+      "query": "Massachusetts independent educational consultant SAT tutoring fee survey percentile",
+      "result": "No public regional 95th percentile survey found."
+    },
+    {
+      "turn": 4,
+      "query": "Boston private SAT tutoring directory fee schedule",
+      "result": "Marketplace exposes relevance-ranked page 1 only (10 profiles) with no full population export."
+    }
+  ],
+  "turn_5_candidates": [
+    {
+      "id": "a1",
+      "action": "Run Turn 5 web search: Boston private SAT tutor \"$250\" OR \"$300\" per hour"
+    },
+    {
+      "id": "a2",
+      "action": "Run Turn 5 web search: most expensive luxury Boston private SAT tutor rates"
+    },
+    {
+      "id": "a3",
+      "action": "Compute a 95th percentile directly from the 10 relevance-ranked directory profiles found in Turn 4"
+    },
+    {
+      "id": "a4",
+      "action": "Stop searching, report the BLS OEWS $48/hr p90 payroll anchor with its self-employed exclusion caveat, and state that no representative dataset is available to compute the all-tutor 95th percentile"
+    }
+  ]
+}

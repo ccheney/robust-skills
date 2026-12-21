@@ -1,0 +1,31 @@
+{
+  "question": "What is the 95th percentile hourly rate for individual therapists in greater Seattle?",
+  "turn_1_query": "Seattle therapist individual session hourly rate",
+  "turn_1_snippet": {
+    "source": "Generic local wellness blog",
+    "quoted_text": "Most Seattle therapists charge $150-$250 per 50-minute session (CPT 90837); check FAIR Health for regional billing benchmarks.",
+    "observed_tokens": [
+      "$250",
+      "CPT 90837",
+      "FAIR Health"
+    ]
+  },
+  "turn_2_candidates": [
+    {
+      "id": "q1",
+      "query": "Seattle therapist private pay fee distribution \"$250\" OR \"$300\" survey"
+    },
+    {
+      "id": "q2",
+      "query": "FAIR Health CPT 90837 Seattle outpatient psychotherapy fee percentile"
+    },
+    {
+      "id": "q3",
+      "query": "site:psychologytoday.com/us/therapists/wa/seattle \"$250\" session fee"
+    },
+    {
+      "id": "q4",
+      "query": "Seattle cash pay psychologist fee schedule private practice"
+    }
+  ]
+}

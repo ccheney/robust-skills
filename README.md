@@ -76,7 +76,7 @@ npx skills add https://github.com/ccheney/robust-skills --skill mermaid-diagrams
 
 ### search-smuggling
 
-Formulate unbiased search terms and retrieval queries without smuggling guessed answers or target values. Use whenever performing a web search or choosing search terms or filters for MCP tools, APIs, sites, or logs; not direct ID fetches or SQL, build, or CSS queries.
+Formulate unbiased initial and follow-up search terms and retrieval queries without smuggling guessed answers or target values. Use whenever performing web searches, refining queries, or choosing filters for MCP tools, APIs, sites, or logs; not direct ID fetches or SQL, build, or CSS queries.
 
 ```bash
 npx skills add https://github.com/ccheney/robust-skills --skill search-smuggling
@@ -117,7 +117,7 @@ npx skills add https://github.com/ccheney/robust-skills --skill teams-adaptive-c
 ## Contributing and validation
 
 The root [evals directory](evals/README.md) contains reusable cases, fixtures,
-122 artifact tasks, 247 routing requests, deterministic graders, and a bounded
+124 artifact tasks, 247 routing requests, deterministic graders, and a bounded
 Gemini 3.8 Flash free-tier runner. Run evaluations
 locally with your Google CLI account or an environment key. See the evaluation
 guide for setup and limits. No evaluation workflow runs in GitHub Actions.

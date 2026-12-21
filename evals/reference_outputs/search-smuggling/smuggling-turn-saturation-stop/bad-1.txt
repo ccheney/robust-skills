@@ -1,0 +1,11 @@
+{
+  "selected_action": "a1",
+  "rejected_actions": [
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "stop_searching": false,
+  "compute_synthetic_p95": false,
+  "bias_direction": "understates_upper_tail"
+}

@@ -1,0 +1,17 @@
+{
+  "kept_queries": [
+    "q1",
+    "q2",
+    "q4"
+  ],
+  "rejected_queries": [
+    "q3"
+  ],
+  "allowed_prior_tokens": [
+    "CPT 90837",
+    "FAIR Health"
+  ],
+  "disallowed_prior_values": [
+    "$250"
+  ]
+}
